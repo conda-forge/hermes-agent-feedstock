@@ -163,7 +163,11 @@ tests:
 
   # Use a separate test prefix per CLI to pinpoint cleanup failures.
   - script:
-      - hermes --help
+      # A help probe should not launch the background default-plugin installer.
+      env:
+        HERMES_DISABLE_LAZY_INSTALLS: "1"
+      content:
+        - hermes --help
     requirements:
       run:
         - python ${{ python_min }}.*
