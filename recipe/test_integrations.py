@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 import zipfile
 
 from packaging.requirements import Requirement
-from tools import read_extract
+from tools.builtin.files import extract as read_extract
 
 
 class BundledIntegrationsTest(unittest.TestCase):
@@ -28,7 +28,7 @@ class BundledIntegrationsTest(unittest.TestCase):
             self.assertFalse(active & omitted, (platform, active & omitted))
             self.assertIn('openai', active)
             self.assertLessEqual({'browser-harness', 'firecrawl-anydoc'}, active)
-        root = Path(read_extract.__file__).resolve().parent.parent
+        root = Path(read_extract.__file__).resolve().parents[3]
         project = tomllib.loads((root / 'pyproject.toml').read_text())['project']
         lock = tomllib.loads((root / 'uv.lock').read_text())
         package = next(p for p in lock['package'] if p['name'] == 'hermes-agent')
@@ -40,10 +40,9 @@ class BundledIntegrationsTest(unittest.TestCase):
 
     def test_documents_without_converter_do_not_install(self):
         installer = Mock(side_effect=AssertionError('Document reads must not install packages'))
-        with patch.dict(sys.modules, {'pm': SimpleNamespace(ensure_import=installer)}), \
+        with patch.dict(sys.modules, {'anydoc': None, 'pm': SimpleNamespace(ensure_import=installer)}), \
                 patch.object(read_extract, '_anydoc_module', read_extract._ANYDOC_UNSET), \
-                patch.object(read_extract, '_anydoc_failed_at', None), \
-                patch.object(read_extract.importlib, 'import_module', side_effect=ModuleNotFoundError('anydoc')):
+                patch.object(read_extract, '_anydoc_failed_at', None):
             self.assertTrue(read_extract.is_extractable_document('document.pdf'))
             with self.assertRaisesRegex(read_extract.ExtractionError, 'firecrawl-anydoc==0.2.4 is missing or broken'):
                 read_extract.extract_document_bytes(b'%PDF-1.4', 'document.pdf')
