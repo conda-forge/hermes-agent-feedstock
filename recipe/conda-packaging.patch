@@ -1,21 +1,8 @@
---- a/setup.py
-+++ b/setup.py
-@@ -31,7 +31,11 @@
- 
- _ROOT = os.path.dirname(os.path.abspath(__file__))
- 
--_IN_NIX_BUILD = os.environ.get("HERMES_NIX_BUILD") == "1"
-+# Conda also stages all resources separately from the wheel.
-+_IN_NIX_BUILD = (
-+    os.environ.get("HERMES_NIX_BUILD") == "1"
-+    or os.environ.get("HERMES_CONDA_BUILD") == "1"
-+)
- 
- _BLOCK_MESSAGE = (
-     "Building wheels or sdists for hermes-agent is not supported.\n"
+diff --git a/hermes_constants.py b/hermes_constants.py
+index ef1f97e..c45d0fa 100644
 --- a/hermes_constants.py
 +++ b/hermes_constants.py
-@@ -489,7 +489,13 @@
+@@ -698,7 +698,13 @@ def _packaged_dir(env_var: str, default: Path | None, subdir: str) -> Path:
      ``<HERMES_HOME>/<subdir>``.
      """
      override = os.getenv(env_var, "").strip()
@@ -30,6 +17,8 @@
  
  
  def get_optional_skills_dir(default: Path | None = None) -> Path:
+diff --git a/pyproject.toml b/pyproject.toml
+index 545fbed..deb2bbf 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -4,7 +4,7 @@
@@ -37,18 +26,37 @@
  [project]
  name = "hermes-agent"
 -version = "0.0.0"
-+version = "0.23.2"
++version = "1.0.4"
  description = "The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere"
  readme = "README.md"
  # 3.14 is the newest python we know we have wheels for.
+diff --git a/setup.py b/setup.py
+index 4da2257..7f08bdb 100644
+--- a/setup.py
++++ b/setup.py
+@@ -31,7 +31,11 @@ from setuptools.command.sdist import sdist
+ 
+ _ROOT = os.path.dirname(os.path.abspath(__file__))
+ 
+-_IN_NIX_BUILD = os.environ.get("HERMES_NIX_BUILD") == "1"
++# Conda also stages all resources separately from the wheel.
++_IN_NIX_BUILD = (
++    os.environ.get("HERMES_NIX_BUILD") == "1"
++    or os.environ.get("HERMES_CONDA_BUILD") == "1"
++)
+ 
+ _BLOCK_MESSAGE = (
+     "Building wheels or sdists for hermes-agent is not supported.\n"
+diff --git a/uv.lock b/uv.lock
+index 36fd587..36cfa46 100644
 --- a/uv.lock
 +++ b/uv.lock
-@@ -2294,7 +2294,7 @@
+@@ -2078,7 +2078,7 @@ wheels = [
  
  [[package]]
  name = "hermes-agent"
 -version = "0.0.0"
-+version = "0.23.2"
++version = "1.0.4"
  source = { editable = "." }
  default-groups = []
  dependencies = [

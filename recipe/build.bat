@@ -19,7 +19,7 @@ xcopy /E /H /I /Y "ui-tui\dist" "hermes_cli\tui_dist" || exit /b 1
 if exist "skills\index-cache" rmdir /S /Q "skills\index-cache"
 
 set HERMES_CONDA_BUILD=1
-"%PYTHON%" scripts\write_install_stamp.py --output install-stamp.json --base-version 0.23.2 --distance 0 --commit ae2a81ccc00e9b7c06301523e5bb09608397149c --source build --update-mechanism external || exit /b 1
+"%PYTHON%" scripts\write_install_stamp.py --output install-stamp.json --base-version 1.0.4 --distance 0 --commit 3158e0779add50282a6fa69e16e4eb2a26a9a623 --source build --update-mechanism external || exit /b 1
 "%PYTHON%" -m pip install . -vv --no-deps --no-build-isolation || exit /b 1
 
 @REM Stage the resource trees omitted by the upstream wheel.

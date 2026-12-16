@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 import zipfile
 
 from packaging.requirements import Requirement
-from tools import read_extract
+from tools.builtin.files import extract as read_extract
 
 
 class BundledIntegrationsTest(unittest.TestCase):
@@ -28,7 +28,7 @@ class BundledIntegrationsTest(unittest.TestCase):
             self.assertFalse(active & omitted, (platform, active & omitted))
             self.assertIn('openai', active)
             self.assertLessEqual({'browser-harness', 'firecrawl-anydoc'}, active)
-        root = Path(read_extract.__file__).resolve().parent.parent
+        root = Path(read_extract.__file__).resolve().parents[3]
         project = tomllib.loads((root / 'pyproject.toml').read_text())['project']
         lock = tomllib.loads((root / 'uv.lock').read_text())
         package = next(p for p in lock['package'] if p['name'] == 'hermes-agent')

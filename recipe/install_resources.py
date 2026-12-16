@@ -6,7 +6,7 @@ import sysconfig
 
 
 site_packages = Path(sysconfig.get_path("purelib"))
-for directory in ("skills", "optional-skills", "optional-mcps", "locales"):
+for directory in ("skills", "optional-skills", "locales"):
     shutil.copytree(directory, site_packages / directory, dirs_exist_ok=True)
 
 for directory in ("web_dist", "tui_dist"):
