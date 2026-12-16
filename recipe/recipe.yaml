@@ -152,14 +152,30 @@ tests:
       - python -c "from hermes_cli.web_server import WEB_DIST; assert (WEB_DIST / 'index.html').is_file()"
       - python -c "from hermes_cli.plugins import get_bundled_plugins_dir as p; assert (p() / 'security-guidance' / 'plugin.yaml').is_file()"
       - python -c "from hermes_cli.version_info import get_version_info; v = get_version_info(); assert v.base_version == '1.0.4'; assert v.commit == '3158e0779add50282a6fa69e16e4eb2a26a9a623'"
-      - hermes --help
-      - hermes-agent --help
-      - hermes-acp --help
     requirements:
       run:
         - python ${{ python_min }}.*
 
   - script: test_integrations.py
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+  # Use a separate test prefix per CLI to pinpoint cleanup failures.
+  - script:
+      - hermes --help
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+  - script:
+      - hermes-agent --help
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+  - script:
+      - hermes-acp --help
     requirements:
       run:
         - python ${{ python_min }}.*
