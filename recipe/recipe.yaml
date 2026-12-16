@@ -179,7 +179,11 @@ tests:
         - python ${{ python_min }}.*
 
   - script:
-      - hermes-acp --help
+      # The ACP launcher enters the same startup path as hermes.
+      env:
+        HERMES_DISABLE_LAZY_INSTALLS: "1"
+      content:
+        - hermes-acp --help
     requirements:
       run:
         - python ${{ python_min }}.*
