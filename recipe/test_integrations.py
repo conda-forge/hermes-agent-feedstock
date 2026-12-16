@@ -40,10 +40,9 @@ class BundledIntegrationsTest(unittest.TestCase):
 
     def test_documents_without_converter_do_not_install(self):
         installer = Mock(side_effect=AssertionError('Document reads must not install packages'))
-        with patch.dict(sys.modules, {'pm': SimpleNamespace(ensure_import=installer)}), \
+        with patch.dict(sys.modules, {'anydoc': None, 'pm': SimpleNamespace(ensure_import=installer)}), \
                 patch.object(read_extract, '_anydoc_module', read_extract._ANYDOC_UNSET), \
-                patch.object(read_extract, '_anydoc_failed_at', None), \
-                patch.object(read_extract.importlib, 'import_module', side_effect=ModuleNotFoundError('anydoc')):
+                patch.object(read_extract, '_anydoc_failed_at', None):
             self.assertTrue(read_extract.is_extractable_document('document.pdf'))
             with self.assertRaisesRegex(read_extract.ExtractionError, 'firecrawl-anydoc==0.2.4 is missing or broken'):
                 read_extract.extract_document_bytes(b'%PDF-1.4', 'document.pdf')
