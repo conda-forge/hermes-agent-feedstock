@@ -20,7 +20,7 @@ source:
     - conda-runtime.patch
 
 build:
-  number: 0
+  number: 1
   noarch: python
   variant:
     ignore_keys:
@@ -112,6 +112,9 @@ requirements:
     - python-nemo-relay >=0.11,<0.12
 
 tests:
+  - package_contents:
+      files:
+        - etc/pixi/hermes/global-ignore-conda-prefix
   - python:
       imports:
         - browser_harness

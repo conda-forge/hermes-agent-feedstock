@@ -23,3 +23,7 @@ ${PYTHON} -m pip install . -vv --no-deps --no-build-isolation
 
 # Stage the resource trees omitted by the upstream wheel.
 ${PYTHON} "$RECIPE_DIR/install_resources.py"
+
+# Preserve the caller's Conda environment for execute_code under pixi global.
+mkdir -p "${PREFIX}/etc/pixi/hermes"
+touch "${PREFIX}/etc/pixi/hermes/global-ignore-conda-prefix"
