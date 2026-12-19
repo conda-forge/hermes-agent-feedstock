@@ -24,3 +24,9 @@ set HERMES_CONDA_BUILD=1
 
 @REM Stage the resource trees omitted by the upstream wheel.
 "%PYTHON%" "%RECIPE_DIR%\install_resources.py" || exit /b 1
+
+:: Preserve the caller Conda environment for execute_code under pixi global.
+if not exist "%PREFIX%\etc\pixi\hermes" mkdir "%PREFIX%\etc\pixi\hermes"
+if errorlevel 1 exit /b 1
+type nul > "%PREFIX%\etc\pixi\hermes\global-ignore-conda-prefix"
+if errorlevel 1 exit /b 1
