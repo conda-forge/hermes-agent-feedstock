@@ -17,19 +17,6 @@ index eada05e..4e57bf9 100644
  
  
  def get_optional_skills_dir(default: Path | None = None) -> Path:
-diff --git a/pyproject.toml b/pyproject.toml
-index 1bdb8e3..d4d3a84 100644
---- a/pyproject.toml
-+++ b/pyproject.toml
-@@ -4,7 +4,7 @@
- 
- [project]
- name = "hermes-agent"
--version = "1.0.6"
-+version = "1.0.7"
- description = "The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere"
- readme = "README.md"
- # 3.14 is the newest python we know we have wheels for.
 diff --git a/setup.py b/setup.py
 index 4da2257..7f08bdb 100644
 --- a/setup.py
@@ -47,16 +34,3 @@ index 4da2257..7f08bdb 100644
  
  _BLOCK_MESSAGE = (
      "Building wheels or sdists for hermes-agent is not supported.\n"
-diff --git a/uv.lock b/uv.lock
-index 9944edd..0e561e2 100644
---- a/uv.lock
-+++ b/uv.lock
-@@ -2078,7 +2078,7 @@ wheels = [
- 
- [[package]]
- name = "hermes-agent"
--version = "1.0.6"
-+version = "1.0.7"
- source = { editable = "." }
- default-groups = []
- dependencies = [

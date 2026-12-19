@@ -17,7 +17,7 @@ cp -R ui-tui/dist/. hermes_cli/tui_dist/
 rm -rf skills/index-cache
 
 export HERMES_CONDA_BUILD=1
-${PYTHON} scripts/write_install_stamp.py --output install-stamp.json --base-version 1.0.7 --distance 0 --commit 364f6582025d4c9c85690e1030924699f175b02d --source build --update-mechanism external
+${PYTHON} "$RECIPE_DIR/prepare_release.py"
 
 ${PYTHON} -m pip install . -vv --no-deps --no-build-isolation
 
