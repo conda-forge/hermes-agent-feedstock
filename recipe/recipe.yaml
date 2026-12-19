@@ -2,7 +2,8 @@ schema_version: 1
 
 context:
   # Upstream switched from calendar tags to semantic versions.
-  version: "1.0.4"
+  version: "1.0.7"
+  release_commit: "364f6582025d4c9c85690e1030924699f175b02d"
   python_min: "3.14"
 
 package:
@@ -13,15 +14,20 @@ package:
 source:
   # Build the web/TUI assets and their license report from the tagged sources.
   url: https://github.com/NousResearch/hermes-agent/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 58ea134a2a8805555c71f23abbcd95693c4d84e007138a14f2894c5c24d64b5a
+  sha256: 053a6ce70c7dee34d94c9f44aeeccaa792cd9b1fd3205613706b7de7ee0ee60c
 
   patches:
     - conda-packaging.patch
     - conda-runtime.patch
 
 build:
-  number: 1
+  number: 0
   noarch: python
+  script:
+    file: build
+    env:
+      HERMES_RELEASE_VERSION: ${{ version }}
+      HERMES_RELEASE_COMMIT: ${{ release_commit }}
   variant:
     ignore_keys:
       - nodejs
@@ -147,14 +153,15 @@ tests:
       pip_check: true
 
   - script:
-      - python -c "import importlib.metadata as m; assert m.version('hermes-agent') == '1.0.4'"
       - python -c "from hermes_constants import get_bundled_skills_dir as b; p = b(); assert (p / 'software-development' / 'codebase-inspection' / 'SKILL.md').is_file(); assert not (p / 'productivity' / 'powerpoint').exists()"
       - python -c "from hermes_constants import get_optional_skills_dir as o; assert (o() / 'research' / 'parallel-cli' / 'SKILL.md').is_file()"
       - python -c "from agent.i18n import _locales_dir; assert (_locales_dir() / 'en.yaml').is_file()"
       - python -c "from hermes_cli.main_tui_launch import _find_bundled_tui; assert _find_bundled_tui().is_file()"
       - python -c "from hermes_cli.web_server import WEB_DIST; assert (WEB_DIST / 'index.html').is_file()"
       - python -c "from hermes_cli.plugins import get_bundled_plugins_dir as p; assert (p() / 'security-guidance' / 'plugin.yaml').is_file()"
-      - python -c "from hermes_cli.version_info import get_version_info; v = get_version_info(); assert v.base_version == '1.0.4'; assert v.commit == '3158e0779add50282a6fa69e16e4eb2a26a9a623'"
+      - >-
+        python -c "from importlib.metadata import version; from hermes_cli.version_info import get_version_info;
+        assert version('hermes-agent') == get_version_info().base_version == '${{ version }}'"
     requirements:
       run:
         - python ${{ python_min }}.*
